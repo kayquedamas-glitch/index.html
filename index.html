@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andreza Moreira | Cílios Jundiaí</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fontes (Mais sofisticadas para autoridade) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@200;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Ícones -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configurações de Estilo: Paleta Black & Gold -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-black': '#050505',
+                        'brand-dark': '#111111',
+                        'brand-gold': '#D4AF37',       /* Ouro Clássico */
+                        'brand-gold-light': '#F3E5AB', /* Ouro Claro para brilho */
+                        'brand-gray': '#2A2A2A',
+                    },
+                    fontFamily: {
+                        'serif': ['"Cormorant Garamond"', 'serif'],
+                        'sans': ['"Montserrat"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gold-gradient': 'linear-gradient(135deg, #D4AF37 0%, #F3E5AB 50%, #B8860B 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        body { background-color: #050505; color: #f5f5f5; }
+
+        /* Textos Dourados com efeito metálico */
+        .text-gold {
+            background: linear-gradient(to bottom, #D4AF37, #F3E5AB, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0px 0px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Botão Dourado Premium */
+        .btn-gold {
+            background: linear-gradient(90deg, #D4AF37 0%, #c49f2b 100%);
+            color: #000;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .btn-gold::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(90deg, #F3E5AB 0%, #D4AF37 100%);
+            z-index: -1;
+            transition: opacity 0.4s;
+            opacity: 0;
+        }
+        .btn-gold:hover::before { opacity: 1; }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2); }
+
+        /* Efeito de Vidro (Glassmorphism) Dark */
+        .glass-card {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        /* Animações */
+        .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.8s, transform 0.8s; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        
+        /* Divisor Dourado Fino */
+        .gold-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+            margin: 2rem 0;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/5" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-24">
+                <!-- Logo -->
+                <div class="flex flex-col items-start cursor-pointer group" onclick="window.scrollTo(0,0)">
+                    <span class="font-serif text-3xl font-semibold text-gold tracking-wide group-hover:opacity-80 transition">Andreza Moreira</span>
+                    <span class="text-[10px] tracking-[0.3em] text-gray-400 uppercase ml-1">Cílios Jundiaí</span>
+                </div>
+                
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#inicio" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition uppercase tracking-wider">Início</a>
+                    <a href="#sobre" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition uppercase tracking-wider">A Artista</a>
+                    <a href="#servicos" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition uppercase tracking-wider">Técnicas</a>
+                    <a href="#cursos" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition uppercase tracking-wider">Cursos</a>
+                    <a href="#contato" class="btn-gold px-6 py-2 rounded-sm text-xs font-bold tracking-widest uppercase">Agendar</a>
+                </div>
+
+                <!-- Mobile Menu Icon -->
+                <div class="md:hidden text-brand-gold cursor-pointer" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                    <i data-lucide="menu" class="w-8 h-8"></i>
+                </div>
+            </div>
+        </div>
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden bg-black border-b border-brand-gold/20 absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-2 text-center">
+                <a href="#inicio" class="block py-3 text-gray-300 hover:text-brand-gold border-b border-white/5">INÍCIO</a>
+                <a href="#sobre" class="block py-3 text-gray-300 hover:text-brand-gold border-b border-white/5">A ARTISTA</a>
+                <a href="#servicos" class="block py-3 text-gray-300 hover:text-brand-gold border-b border-white/5">TÉCNICAS</a>
+                <a href="#cursos" class="block py-3 text-gray-300 hover:text-brand-gold border-b border-white/5">CURSOS</a>
+                <a href="#contato" class="block py-3 text-brand-gold font-bold">AGENDAR HORÁRIO</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Capa) -->
+    <section id="inicio" class="relative h-screen flex items-center justify-center bg-black">
+        <!-- Fundo Imagem Escura -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent z-10"></div>
+            <!-- Substitua pela foto dela de braços cruzados ou trabalhando -->
+            <img src="https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-40 grayscale" alt="Background">
+        </div>
+
+        <div class="relative z-20 max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-12 items-center h-full pt-20">
+            <div class="fade-in">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="h-[1px] w-12 bg-brand-gold"></div>
+                    <span class="text-brand-gold uppercase tracking-[0.2em] text-xs font-bold">9 Anos de Excelência</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-serif text-white leading-tight mb-6">
+                    Invista no seu <br>
+                    <span class="text-gold italic">Olhar</span>
+                </h1>
+                <p class="text-gray-400 text-lg leading-relaxed mb-10 max-w-lg font-light border-l-2 border-brand-gold/30 pl-6">
+                    Especialista em realçar a beleza natural através de técnicas avançadas de extensão de cílios e mentoria para novas profissionais.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#contato" class="btn-gold px-8 py-4 rounded-sm text-sm font-bold tracking-widest uppercase text-center">
+                        Agendar Procedimento
+                    </a>
+                    <a href="#cursos" class="px-8 py-4 border border-white/20 hover:border-brand-gold text-white hover:text-brand-gold transition rounded-sm text-sm font-bold tracking-widest uppercase text-center">
+                        Quero ser Aluna
+                    </a>
+                </div>
+            </div>
+            <!-- Espaço vazio na direita para mostrar a imagem de fundo -->
+        </div>
+    </section>
+
+    <!-- Sobre a Profissional -->
+    <section id="sobre" class="py-24 bg-brand-dark relative overflow-hidden">
+        <!-- Elemento decorativo -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-brand-gold opacity-5 blur-[100px] rounded-full"></div>
+
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-16 items-center relative z-10">
+            <!-- Foto com moldura dourada -->
+            <div class="relative fade-in">
+                <div class="absolute -top-4 -left-4 w-full h-full border border-brand-gold/30"></div>
+                <!-- Foto da Andreza aqui -->
+                <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?q=80&w=1000&auto=format&fit=crop" alt="Andreza Moreira" class="w-full h-auto object-cover grayscale hover:grayscale-0 transition duration-700 shadow-2xl">
+                <div class="absolute -bottom-6 -right-6 bg-brand-black p-6 border border-brand-gold/20 shadow-xl hidden md:block">
+                    <p class="font-serif text-3xl text-gold text-center">9+</p>
+                    <p class="text-xs uppercase tracking-widest text-gray-400 text-center">Anos de<br>Carreira</p>
+                </div>
+            </div>
+
+            <div class="fade-in">
+                <h3 class="font-serif text-4xl md:text-5xl text-white mb-6">
+                    Muito mais que Cílios,<br>uma <span class="text-gold">Experiência.</span>
+                </h3>
+                <p class="text-gray-400 mb-6 font-light leading-relaxed">
+                    Sou Andreza Moreira, artista e mentora. Minha trajetória na área da beleza é marcada pela busca incessante pela perfeição e naturalidade. 
+                </p>
+                <p class="text-gray-400 mb-8 font-light leading-relaxed">
+                    Meu estúdio em Jundiaí não é apenas um local de atendimento, é um centro de transformação onde ensino iniciantes e profissionais a alcançarem resultados extraordinários.
+                </p>
+                
+                <div class="grid grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <i data-lucide="award" class="text-brand-gold w-8 h-8 mb-3"></i>
+                        <h4 class="text-white font-serif text-xl mb-1">Certificada</h4>
+                        <p class="text-xs text-gray-500 uppercase">Internacionalmente</p>
+                    </div>
+                    <div>
+                        <i data-lucide="users" class="text-brand-gold w-8 h-8 mb-3"></i>
+                        <h4 class="text-white font-serif text-xl mb-1">Mentora</h4>
+                        <p class="text-xs text-gray-500 uppercase">Dezenas de alunas</p>
+                    </div>
+                </div>
+
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Signature_sample.svg/1200px-Signature_sample.svg.png" alt="Assinatura" class="h-12 opacity-50 invert">
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços (Menu de Técnicas) -->
+    <section id="servicos" class="py-24 bg-brand-black">
+        <div class="max-w-4xl mx-auto px-4 text-center mb-16 fade-in">
+            <span class="text-brand-gold uppercase tracking-[0.3em] text-xs font-bold">Studio Andreza Moreira</span>
+            <h2 class="text-4xl md:text-5xl font-serif text-white mt-3">Menu de Técnicas</h2>
+            <div class="w-24 h-[1px] bg-brand-gold mx-auto mt-6"></div>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Card 1 -->
+            <div class="glass-card p-10 text-center hover:bg-white/5 transition duration-500 group fade-in">
+                <div class="w-16 h-16 rounded-full border border-brand-gold/30 flex items-center justify-center mx-auto mb-6 group-hover:border-brand-gold transition">
+                    <span class="font-serif text-2xl text-white">01</span>
+                </div>
+                <h3 class="text-xl font-serif text-gold mb-4">Clássico Fio a Fio</h3>
+                <p class="text-gray-400 text-sm font-light mb-6">Para quem busca elegância discreta. Acentua o olhar mantendo a leveza natural.</p>
+                <a href="#" class="text-xs uppercase tracking-widest text-white border-b border-brand-gold/50 pb-1">Ver Detalhes</a>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="glass-card p-10 text-center hover:bg-white/5 transition duration-500 group fade-in transform md:-translate-y-4">
+                <div class="absolute top-0 right-0 bg-brand-gold text-black text-[10px] font-bold px-3 py-1 uppercase">Mais Pedido</div>
+                <div class="w-16 h-16 rounded-full border border-brand-gold/30 flex items-center justify-center mx-auto mb-6 group-hover:border-brand-gold transition">
+                    <span class="font-serif text-2xl text-white">02</span>
+                </div>
+                <h3 class="text-xl font-serif text-gold mb-4">Volume Brasileiro</h3>
+                <p class="text-gray-400 text-sm font-light mb-6">A retenção perfeita com volume na medida certa. O queridinho das clientes.</p>
+                <a href="#" class="text-xs uppercase tracking-widest text-white border-b border-brand-gold/50 pb-1">Ver Detalhes</a>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="glass-card p-10 text-center hover:bg-white/5 transition duration-500 group fade-in">
+                <div class="w-16 h-16 rounded-full border border-brand-gold/30 flex items-center justify-center mx-auto mb-6 group-hover:border-brand-gold transition">
+                    <span class="font-serif text-2xl text-white">03</span>
+                </div>
+                <h3 class="text-xl font-serif text-gold mb-4">Volume Russo</h3>
+                <p class="text-gray-400 text-sm font-light mb-6">Luxo e densidade. Para mulheres que gostam de um olhar marcante e poderoso.</p>
+                <a href="#" class="text-xs uppercase tracking-widest text-white border-b border-brand-gold/50 pb-1">Ver Detalhes</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Área de Cursos (Novo Destaque) -->
+    <section id="cursos" class="py-24 bg-brand-dark border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row gap-12 items-center">
+            <div class="w-full md:w-1/2 fade-in">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop" alt="Curso Lash Design" class="rounded-sm shadow-2xl border border-white/10 grayscale hover:grayscale-0 transition duration-500">
+            </div>
+            <div class="w-full md:w-1/2 fade-in">
+                <span class="text-brand-gold uppercase tracking-[0.2em] text-xs font-bold block mb-4">Academy</span>
+                <h2 class="text-4xl md:text-5xl font-serif text-white mb-6">Torne-se uma Especialista</h2>
+                <p class="text-gray-400 font-light mb-8">
+                    Não ensino apenas a colar cílios. Ensino você a construir uma carreira sólida, ter retenção de verdade e conquistar sua independência financeira na área da beleza.
+                </p>
+                
+                <ul class="space-y-4 mb-10">
+                    <li class="flex items-center text-gray-300 font-light">
+                        <i data-lucide="check" class="text-brand-gold w-5 h-5 mr-4"></i> Curso Iniciante ao Avançado
+                    </li>
+                    <li class="flex items-center text-gray-300 font-light">
+                        <i data-lucide="check" class="text-brand-gold w-5 h-5 mr-4"></i> Mentoria VIP (Individual)
+                    </li>
+                    <li class="flex items-center text-gray-300 font-light">
+                        <i data-lucide="check" class="text-brand-gold w-5 h-5 mr-4"></i> Suporte Pós-Curso Vitalício
+                    </li>
+                </ul>
+
+                <a href="https://wa.me/seunumerodewhatsapp" class="inline-block border border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-black px-10 py-3 transition uppercase text-xs font-bold tracking-widest">
+                    Informações sobre Turmas
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos / Alunas (Carrossel Estático) -->
+    <section class="py-20 bg-black">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl font-serif text-center text-white mb-16">O que dizem minhas Alunas e Clientes</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Depoimento 1 -->
+                <div class="p-8 border border-white/10 bg-brand-dark/50 rounded-sm fade-in">
+                    <div class="flex text-brand-gold mb-4"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
+                    <p class="text-gray-400 text-sm italic mb-6">"O curso mudou minha visão sobre a profissão. A Andreza é extremamente detalhista e paciente. Hoje tenho minha agenda cheia!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-gray-700 rounded-full overflow-hidden">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <p class="text-white text-sm font-serif">Mariana S.</p>
+                            <p class="text-xs text-gray-600 uppercase">Ex-Aluna</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Depoimento 2 -->
+                <div class="p-8 border border-white/10 bg-brand-dark/50 rounded-sm fade-in">
+                    <div class="flex text-brand-gold mb-4"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
+                    <p class="text-gray-400 text-sm italic mb-6">"Faço meus cílios aqui há 2 anos e não troco. A durabilidade é incrível e meus fios naturais continuam saudáveis."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-gray-700 rounded-full overflow-hidden">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <p class="text-white text-sm font-serif">Carla D.</p>
+                            <p class="text-xs text-gray-600 uppercase">Cliente</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Depoimento 3 -->
+                <div class="p-8 border border-white/10 bg-brand-dark/50 rounded-sm fade-in">
+                    <div class="flex text-brand-gold mb-4"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
+                    <p class="text-gray-400 text-sm italic mb-6">"Ambiente maravilhoso e atendimento impecável. Me sinto uma rainha toda vez que saio do estúdio."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-gray-700 rounded-full overflow-hidden">
+                            <img src="https://randomuser.me/api/portraits/women/12.jpg" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <p class="text-white text-sm font-serif">Fernanda L.</p>
+                            <p class="text-xs text-gray-600 uppercase">Cliente</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contato" class="bg-brand-black border-t border-brand-gold/10 pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
+            <div>
+                <span class="font-serif text-3xl text-gold block mb-6">Andreza Moreira</span>
+                <p class="text-gray-500 font-light text-sm mb-6">Especialista em extensão de cílios e formação profissional em Jundiaí e região.</p>
+                <div class="flex justify-center md:justify-start gap-4">
+                    <a href="#" class="text-gray-400 hover:text-brand-gold transition"><i data-lucide="instagram"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-brand-gold transition"><i data-lucide="facebook"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-brand-gold transition"><i data-lucide="mail"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="text-white font-serif text-lg mb-6">Links Rápidos</h4>
+                <ul class="space-y-3 text-sm text-gray-500 font-light">
+                    <li><a href="#inicio" class="hover:text-brand-gold transition">Início</a></li>
+                    <li><a href="#servicos" class="hover:text-brand-gold transition">Procedimentos</a></li>
+                    <li><a href="#cursos" class="hover:text-brand-gold transition">Cursos para Iniciantes</a></li>
+                    <li><a href="#contato" class="hover:text-brand-gold transition">Fale Conosco</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-serif text-lg mb-6">Contato</h4>
+                <p class="text-gray-500 font-light text-sm mb-2"><i data-lucide="map-pin" class="inline w-4 h-4 mr-2 text-brand-gold"></i> Jundiaí, SP</p>
+                <p class="text-gray-500 font-light text-sm mb-2"><i data-lucide="phone" class="inline w-4 h-4 mr-2 text-brand-gold"></i> (11) 99999-9999</p>
+                <a href="https://wa.me/seunumerodewhatsapp" class="btn-gold px-6 py-3 mt-6 inline-block rounded-sm text-xs font-bold tracking-widest uppercase">
+                    Chamar no WhatsApp
+                </a>
+            </div>
+        </div>
+        <div class="border-t border-white/5 mt-16 pt-8 text-center">
+            <p class="text-gray-700 text-xs">© 2024 Andreza Moreira Lash Design. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        
+        // Intersection Observer para Animações
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
