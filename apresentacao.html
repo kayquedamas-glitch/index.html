@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apresentação de Projeto | Andreza Moreira</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-black': '#050505',
+                        'brand-gold': '#D4AF37',
+                    },
+                    fontFamily: {
+                        'serif': ['"Cormorant Garamond"', 'serif'],
+                        'sans': ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #050505; color: #fff; overflow-x: hidden; }
+        
+        /* Botão de Troca de Visualização */
+        .demo-switcher {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 9999;
+            background: rgba(20, 20, 20, 0.9);
+            border: 1px solid #333;
+            border-left: 3px solid #D4AF37;
+            padding: 10px 15px;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: all 0.3s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .demo-switcher:hover {
+            background: #D4AF37;
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+        /* Containers */
+        .preview-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            overflow: hidden; /* Esconde o excesso antes de escalar */
+            padding-bottom: 20px;
+        }
+
+        /* Molduras dos Dispositivos */
+        .device-frame {
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            background: #111;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        /* Moldura Laptop - FIXA para garantir layout Desktop */
+        .laptop-wrapper {
+            /* Wrapper para aplicar a escala */
+            transform-origin: top center;
+        }
+
+        .laptop-frame {
+            width: 1280px; /* Largura forçada de Desktop */
+            height: 800px; /* Altura de Desktop */
+            border-radius: 12px 12px 0 0;
+            border: 1px solid #333;
+            border-bottom: 24px solid #222; /* Base do laptop */
+            margin: 0 auto;
+            background: #000;
+        }
+        
+        .laptop-camera {
+            position: absolute;
+            top: 10px; left: 50%; transform: translateX(-50%);
+            width: 8px; height: 8px; background: #333; border-radius: 50%;
+            z-index: 20;
+        }
+
+        /* Moldura Phone */
+        .phone-frame {
+            width: 320px;
+            height: 650px;
+            border-radius: 40px;
+            border: 12px solid #111;
+            margin: 0 auto;
+            position: relative;
+            background: #000;
+        }
+        .phone-notch {
+            position: absolute;
+            top: 0; left: 50%; transform: translateX(-50%);
+            width: 120px; height: 25px;
+            background: #111;
+            border-bottom-left-radius: 16px;
+            border-bottom-right-radius: 16px;
+            z-index: 10;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #fff;
+            display: block;
+        }
+
+        .laptop-frame iframe {
+            border-radius: 10px 10px 0 0;
+        }
+
+        .phone-frame iframe {
+            border-radius: 28px;
+        }
+
+        /* Efeito Dourado no Texto */
+        .text-gold {
+            background: linear-gradient(to right, #D4AF37, #F3E5AB, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col">
+
+    <!-- BOTÃO PARA IR PARA SITE REAL -->
+    <a href="index.html" class="demo-switcher">
+        <i data-lucide="maximize" class="w-4 h-4"></i>
+        Ir para Site Real
+    </a>
+
+    <!-- Header da Apresentação -->
+    <header class="bg-black border-b border-white/10 py-6 sticky top-0 z-50 backdrop-blur-md bg-black/80">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div>
+                <span class="text-xs uppercase tracking-[0.2em] text-gray-500">Projeto Web Design</span>
+                <h1 class="text-xl md:text-2xl font-serif text-gold font-bold">Andreza Moreira</h1>
+            </div>
+            <div class="hidden md:flex gap-4 text-sm text-gray-400">
+                <div class="flex items-center gap-2"><i data-lucide="monitor" class="w-4 h-4"></i> Desktop</div>
+                <div class="flex items-center gap-2"><i data-lucide="smartphone" class="w-4 h-4"></i> Mobile</div>
+            </div>
+            <a href="index.html" target="_blank" class="bg-brand-gold text-black px-4 py-2 rounded font-bold text-xs uppercase tracking-wider hover:bg-white transition">
+                Abrir Site
+            </a>
+        </div>
+    </header>
+
+    <!-- Área de Visualização -->
+    <main class="flex-grow p-4 md:p-8 bg-gradient-to-b from-brand-black to-[#111]">
+        
+        <div class="max-w-[1600px] mx-auto grid grid-cols-1 xl:grid-cols-3 gap-12 items-start">
+            
+            <!-- Coluna Desktop -->
+            <div class="xl:col-span-2 flex flex-col items-center w-full overflow-hidden">
+                <div class="mb-4 flex items-center gap-2 text-brand-gold opacity-70">
+                    <i data-lucide="monitor"></i> <span class="uppercase text-xs tracking-widest">Visualização Desktop</span>
+                </div>
+                
+                <!-- Mockup Laptop com Script de Escala -->
+                <div class="preview-container" id="desktop-container">
+                    <div class="laptop-wrapper" id="laptop-wrapper">
+                        <div class="laptop-frame device-frame group">
+                            <div class="laptop-camera"></div>
+                            <iframe src="index.html" title="Versão Desktop"></iframe>
+                            
+                            <!-- Dica Hover -->
+                            <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center pointer-events-none z-30">
+                                <p class="text-white text-sm font-light tracking-wider">Role para navegar</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="mt-4 text-gray-600 text-xs text-center max-w-lg">
+                    *Esta visualização simula uma tela de computador. No celular, ela é reduzida para caber na tela.
+                </p>
+            </div>
+
+            <!-- Coluna Mobile -->
+            <div class="xl:col-span-1 flex flex-col items-center">
+                <div class="mb-4 flex items-center gap-2 text-brand-gold opacity-70">
+                    <i data-lucide="smartphone"></i> <span class="uppercase text-xs tracking-widest">Visualização Mobile</span>
+                </div>
+
+                <!-- Mockup Phone -->
+                <div class="phone-frame device-frame shadow-2xl relative">
+                    <div class="phone-notch"></div>
+                    <iframe src="index.html" title="Versão Mobile"></iframe>
+                </div>
+                <p class="mt-4 text-gray-600 text-xs text-center max-w-xs">
+                    Layout responsivo nativo.
+                </p>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="border-t border-white/5 py-8 text-center text-gray-600 text-xs">
+        <p>Apresentação gerada para visualização de responsividade.</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Script para ajustar o Desktop na tela do celular
+        function scaleDesktopPreview() {
+            const container = document.getElementById('desktop-container');
+            const wrapper = document.getElementById('laptop-wrapper');
+            const laptopWidth = 1280; // Largura original do mockup desktop
+            
+            // Largura disponível na tela do usuário (com uma margem)
+            const availableWidth = container.offsetWidth - 20; 
+
+            // Se a tela for menor que o laptop, calcula a escala
+            if (availableWidth < laptopWidth) {
+                const scale = availableWidth / laptopWidth;
+                wrapper.style.transform = `scale(${scale})`;
+                // Ajusta a altura do container para não ficar um espaço vazio gigante embaixo
+                // 824 é a altura total do laptop (800 + 24 borda)
+                container.style.height = `${824 * scale}px`; 
+            } else {
+                wrapper.style.transform = 'scale(1)';
+                container.style.height = 'auto';
+            }
+        }
+
+        // Rodar ao carregar e ao redimensionar a janela
+        window.addEventListener('load', scaleDesktopPreview);
+        window.addEventListener('resize', scaleDesktopPreview);
+    </script>
+</body>
+</html>

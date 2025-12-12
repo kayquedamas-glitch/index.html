@@ -84,16 +84,43 @@
         .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.8s, transform 0.8s; }
         .fade-in.visible { opacity: 1; transform: translateY(0); }
         
-        /* Divisor Dourado Fino */
-        .gold-line {
-            height: 1px;
-            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
-            margin: 2rem 0;
-            opacity: 0.5;
+        /* Botão de Troca de Visualização (Demo Switcher) */
+        .demo-switcher {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 9999;
+            background: rgba(20, 20, 20, 0.9);
+            border: 1px solid #333;
+            border-left: 3px solid #D4AF37;
+            padding: 10px 15px;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: all 0.3s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .demo-switcher:hover {
+            background: #D4AF37;
+            color: #000;
+            transform: translateY(-3px);
         }
     </style>
 </head>
 <body class="font-sans antialiased overflow-x-hidden">
+
+    <!-- BOTÃO PARA IR PARA APRESENTAÇÃO -->
+    <a href="apresentacao.html" class="demo-switcher">
+        <i data-lucide="monitor-smartphone" class="w-4 h-4"></i>
+        Modo Apresentação
+    </a>
 
     <!-- Navbar -->
     <nav class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/5" id="navbar">
